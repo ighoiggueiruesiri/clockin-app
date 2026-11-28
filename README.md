@@ -1,16 +1,32 @@
-# React + Vite
+# ClockIn App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The web client for a **GPS and selfie-verified staff attendance system**. Staff clock in and out from their phone browser: the app captures their location and a live selfie, and an admin dashboard shows who clocked in, where and when.
 
-Currently, two official plugins are available:
+Backend: [clockin-api](https://github.com/ighoiggueiruesiri/clockin-api) (Laravel).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Staff ID login** with token auth
+- **Clock page**: live clock, current on-shift status, and clock in/out buttons that enable only when the action is allowed
+- **Selfie capture** in the browser with the device camera (react-webcam)
+- **Location capture** with the browser's geolocation
+- **Admin dashboard**: paginated attendance records, filter by staff ID and date, and view each clock-in selfie
+- Mobile-first layout with Tailwind CSS
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the Oxlint configuration
+React · React Router · Axios · react-webcam · Tailwind CSS v4 · Vite · Cloudflare (Wrangler)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Run it locally
+
+```bash
+npm install
+echo "VITE_API_BASE_URL=http://localhost:8000/api" > .env
+npm run dev
+```
+
+Camera and location need HTTPS in production (localhost is fine for development).
+
+---
+
+Built by [Iruesiri Igho-Iggue](https://github.com/ighoiggueiruesiri) · [Portfolio](https://www.resourcexity.com/portfolio)
